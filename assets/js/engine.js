@@ -1,4 +1,4 @@
-/* Aracea — on-device analysis and reconstruction.
+/* Arcaea — on-device analysis and reconstruction.
    Everything here runs in the browser on the user's own photograph.
    No network calls, no model, no upload. */
 
