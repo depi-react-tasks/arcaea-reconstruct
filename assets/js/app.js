@@ -954,7 +954,7 @@ function openReport() {
   const type = $('#obj-type').value;
   const material = $('#obj-material').value;
   const date = new Date().toLocaleDateString('en-GB', { day: '2-digit', month: 'short', year: 'numeric' });
-  const ref = 'KHP-' + String(Math.abs(hashCode(S.sourceName + A.w + A.h))).slice(0, 6);
+  const ref = 'ARA-' + String(Math.abs(hashCode(S.sourceName + A.w + A.h))).slice(0, 6);
 
   $('#report-sheet').innerHTML = `
     <h1>Condition &amp; reconstruction report</h1>
