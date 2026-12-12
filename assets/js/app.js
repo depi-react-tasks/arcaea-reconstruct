@@ -1,4 +1,4 @@
-/* Aracea — interface */
+/* Arcaea — interface */
 
 const CASES = [
   {
@@ -693,7 +693,7 @@ function wireReconstruct() {
     if (!confirmedProviders.has(provider)) {
       const ok = window.confirm(
         'Complete with AI uploads this photograph to ' + provider +
-        ', a third-party service. Everything else in Aracea runs on this device. ' +
+        ', a third-party service. Everything else in Arcaea runs on this device. ' +
         'Upload the photograph?'
       );
       if (!ok) return;
@@ -808,7 +808,7 @@ async function runModel() {
       res = await FreeEngine.complete({
         dataUrl: S.canvas.toDataURL('image/jpeg', 0.95),
         onStage: setStage,
-        kind: window.__araceaKind || ($('#surface-kind') || {}).value || 'sculpture'
+        kind: window.__arcaeaKind || ($('#surface-kind') || {}).value || 'sculpture'
       });
     }
     S.modelResult = res.dataUrl;
@@ -954,11 +954,11 @@ function openReport() {
   const type = $('#obj-type').value;
   const material = $('#obj-material').value;
   const date = new Date().toLocaleDateString('en-GB', { day: '2-digit', month: 'short', year: 'numeric' });
-  const ref = 'ARA-' + String(Math.abs(hashCode(S.sourceName + A.w + A.h))).slice(0, 6);
+  const ref = 'ARC-' + String(Math.abs(hashCode(S.sourceName + A.w + A.h))).slice(0, 6);
 
   $('#report-sheet').innerHTML = `
     <h1>Condition &amp; reconstruction report</h1>
-    <p class="small" style="color:#6B5B45;margin:0">Reference ${ref} · ${date} · Aracea prototype, team NOVA</p>
+    <p class="small" style="color:#6B5B45;margin:0">Reference ${ref} · ${date} · Arcaea prototype, team NOVA</p>
     <h2>Object</h2>
     <table>
       <tr><td>Type</td><td>${type}</td></tr>
