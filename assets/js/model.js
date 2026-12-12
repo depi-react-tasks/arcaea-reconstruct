@@ -1,10 +1,10 @@
-/* Khepri — generative engine.
+/* Aracea — generative engine.
    The photograph and the key never leave this browser except in a direct call
    to Google's API, made from this page. There is no server in between. */
 
 const ModelEngine = (() => {
-  const KEY = 'khepri.gemini.key';
-  const MODEL = 'khepri.gemini.model';
+  const KEY = 'aracea.gemini.key';
+  const MODEL = 'aracea.gemini.model';
   const BASE = 'https://generativelanguage.googleapis.com/v1beta';
 
   const getKey = () => { try { return localStorage.getItem(KEY) || ''; } catch (e) { return ''; } };
