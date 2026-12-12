@@ -42,7 +42,7 @@
         <a class="btn btn-ghost" href="#/examples">See the examples</a>
       </div>
       <ul class="hero-facts">
-        <li><span class="mono">on-device</span> the photograph never leaves the machine</li>
+        <li><span class="mono">on-device</span> the photograph leaves the device only if you choose the AI pass</li>
         <li><span class="mono">&lt;1 s</span> analysis to reconstruction</li>
         <li><span class="mono">0</span> accounts, keys or credits</li>
       </ul>
@@ -169,7 +169,7 @@
   <div class="page-head">
     <p class="eyebrow">The studio</p>
     <h1>Bring a photograph.</h1>
-    <p class="lede">A phone photo is enough. The analysis runs on this device; the image is never uploaded anywhere.</p>
+    <p class="lede">A phone photo is enough. The analysis runs on this device. Nothing is uploaded unless you choose the AI pass, and that pass asks first.</p>
   </div>
 
   <div class="load-error" id="load-error" hidden>
@@ -356,7 +356,7 @@
       <div class="panel-block">
         <p class="panel-label">Model engine</p>
         <div id="key-box">
-          <p class="small">Paste a Google AI Studio key to run the generative engine. It stays in this browser and is sent only to Google.</p>
+          <p class="small">Paste a Google AI Studio key to run the generative engine through Google. Without a key it uses public Hugging Face spaces. Either way the photograph leaves this device only after you confirm.</p>
           <div class="key-row">
             <input type="password" id="key-input" placeholder="AIza…" autocomplete="off" spellcheck="false">
             <button class="btn btn-sm" id="key-save">Save</button>
