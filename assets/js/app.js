@@ -543,19 +543,17 @@ function wireAnalyse() {
 /* ───────── reconstruction view ───────── */
 function enterReconstruct() {
   if (!S.canvas || !S.analysis) return;
-  if (!S.engineChosen) S.mode = 'model';
   $$('.eng').forEach(b => b.classList.toggle('is-on', b.dataset.eng === S.mode));
+  $('#run-model').hidden = S.mode !== 'model';
   if (S.mode === 'model') {
     renderModelPanel();
-    /* Show the mirrored estimate at once so the panel is never empty, then let
-       the generative pass replace it when it lands. */
+    /* Show the mirrored estimate until the visitor explicitly runs the model. */
     if (!S.axis) S.axis = Object.assign({}, S.analysis.axis, { manual: false });
     if (!S.modelResult && !S.modelBusy) {
       const keep = S.mode;
       S.mode = 'mirror';
       renderRecon();
       S.mode = keep;
-      runModel();
     }
     return;
   }
@@ -686,7 +684,21 @@ function wireReconstruct() {
     S.modelResult = null;
     renderModelPanel();
   });
-  $('#run-model').addEventListener('click', runModel);
+  const confirmedProviders = new Set();
+  $('#run-model').addEventListener('click', () => {
+    if (S.mode !== 'model' || S.modelBusy || !S.canvas) return;
+    const provider = ModelEngine.hasKey() ? 'Google Gemini' : 'a public Hugging Face Space';
+    if (!confirmedProviders.has(provider)) {
+      const ok = window.confirm(
+        'Complete with AI uploads this photograph to ' + provider +
+        ', a third-party service. Everything else in Khepri runs on this device. ' +
+        'Upload the photograph?'
+      );
+      if (!ok) return;
+      confirmedProviders.add(provider);
+    }
+    runModel();
+  });
   const hfSave = $('#hf-save');
   if (hfSave) hfSave.addEventListener('click', () => {
     const v = $('#hf-input').value.trim();
