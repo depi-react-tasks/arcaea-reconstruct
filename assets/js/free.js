@@ -1,4 +1,4 @@
-/* Aracea — free generative engine.
+/* Arcaea — free generative engine.
    Completes the missing surface with an image-editing model running on a
    public Hugging Face Space. No key, no account, no server of ours: the
    browser uploads the photograph straight to the space and reads the result
@@ -68,7 +68,7 @@ const FreeEngine = (() => {
     'Keep the same background and camera angle. Return one photorealistic image. No text, no labels, no borders.'
   ].join(' ');
 
-  const TOKEN = 'aracea.hf.token';
+  const TOKEN = 'arcaea.hf.token';
   const getToken = () => { try { return localStorage.getItem(TOKEN) || ''; } catch (e) { return ''; } };
   const setToken = (t) => { try { localStorage.setItem(TOKEN, (t || '').trim()); } catch (e) {} };
   const clearToken = () => { try { localStorage.removeItem(TOKEN); } catch (e) {} };
